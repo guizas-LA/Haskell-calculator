@@ -1,19 +1,5 @@
 -- | Parser de proposições
--- Segue o mesmo padrão do parser de expressões do Calculator.hs:
---   expr  passa a  prop  e  '+'  passa a  '|'
---   term  continua  term  e  '*'  passa a  '&'
---
--- Gramática:
---
--- prop     ::= term propCont
--- propCont ::= '|' term propCont | epsilon
---
--- term     ::= factor termCont
--- termCont ::= '&' factor termCont | epsilon
---
--- factor   ::= '!' factor | name | constant | '(' prop ')'
--- constant ::= 'T' | 'F'
--- name     ::= 'a' | 'b' | ... | 'z'
+
 module Parser (prop, propCont, term, termCont, factor, constant, name,
                semEspacos, parseProp) where
 
@@ -27,7 +13,6 @@ prop = do t <- term
           propCont t
 
 -- | o acumulador acc guarda o que já foi lido à esquerda,
--- por isso a|b|c fica Or (Or a b) c
 propCont :: Prop -> Parser Prop
 propCont acc = do char '|'
                   t <- term

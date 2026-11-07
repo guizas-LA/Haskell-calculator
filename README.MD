@@ -1,6 +1,6 @@
 # Calculadora Lógica em Haskell
 
-Primeiro projeto de **Programação Funcional e em Lógica** (L.EIC, 2026/27, FCUP/FEUP).
+Primeiro projeto de **Programação Funcional e em Lógica** (L.EIC, 2026/27, FEUP).
 
 O objetivo é implementar uma *calculadora lógica*: um programa que lê proposições lógicas da entrada padrão, uma por linha, e classifica cada uma como:
 
@@ -10,7 +10,7 @@ O objetivo é implementar uma *calculadora lógica*: um programa que lê proposi
 | `CONTRADICTION` | a proposição é falsa para todas as atribuições de variáveis       |
 | `CONTINGENT`    | a proposição pode ser verdadeira ou falsa, conforme as variáveis  |
 
-O projeto parte da calculadora aritmética das aulas teóricas (baseada no capítulo 8 de *Programming in Haskell*, de Graham Hutton).
+O projeto parte da calculadora aritmética das aulas teóricas.
 
 ## Estrutura do projeto
 
@@ -54,10 +54,6 @@ factor   ::= '!' factor | name | constant | '(' prop ')'
 constant ::= 'T' | 'F'
 ```
 
-## Tarefas
-
-1. **Parser:** escrever um parser para `Prop`, seguindo o modelo do parser de expressões aritméticas.
-2. **Classificação:** escrever o programa completo, com uma função auxiliar `classify :: Prop -> String` que usa a tabela de verdade da proposição para a classificar.
 
 ## Compilar e executar
 
@@ -104,12 +100,8 @@ CONTRADICTION
 TAUTOLOGY
 ```
 
-## Entrega
-
-- Submissão individual no servidor **Codex** até **sexta-feira, 13 de novembro de 2026, às 23:00**.
-- O Codex testa com o exemplo acima e com casos adicionais, por isso convém criar testes próprios.
 
 ## Créditos
 
-- Enunciado e código base: Pedro Vasconcelos (DCC/FCUP) e Jácome Cunha (DEI/FEUP).
+- Enunciado e código base: Pedro Vasconcelos e Jácome Cunha.
 - Biblioteca de parsing baseada em *Programming in Haskell*, de Graham Hutton.
