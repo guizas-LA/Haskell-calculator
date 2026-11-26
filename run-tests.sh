@@ -1,5 +1,4 @@
 #!/bin/sh
-# Testes de entrada/saída (Passo 6): diff vazio = sucesso.
 set -e
 cabal build -v0 calculadora
 for i in test/io/input*.txt; do

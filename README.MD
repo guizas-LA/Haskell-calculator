@@ -14,11 +14,27 @@ O projeto parte da calculadora aritmética das aulas teóricas.
 
 ## Estrutura do projeto
 
-| Ficheiro        | Descrição                                                                   |
-|-----------------|-----------------------------------------------------------------------------|
-| `Parsing.hs`    | Biblioteca de *parsing* funcional fornecida nas aulas (usar **sem alterações**) |
-| `Calculator.hs` | Calculadora aritmética de exemplo (`+`, `*` e parênteses), ponto de partida   |
-| `project1.pdf`  | Enunciado do projeto                                                        |
+```
+.
+├── calculadora-logica.cabal   -- configuração do cabal (só para desenvolvimento)
+├── app/
+│   └── Main.hs                -- main: lê as linhas e escreve a classificação
+├── src/
+│   ├── Parsing.hs             -- biblioteca de parsing das aulas (usar sem alterações)
+│   ├── Syntax.hs              -- tipo Prop
+│   ├── Parser.hs              -- Tarefa 1: parser de proposições (parseProp)
+│   └── Evaluator.hs           -- Tarefa 2: tabela de verdade e classify
+├── test/
+│   ├── Spec.hs                -- testes automáticos (parser e classify)
+│   └── io/                    -- ficheiros de entrada/saída esperada
+├── run-tests.sh               -- compara a saída do programa com test/io/
+└── submit/
+    └── Main.hs                -- ficheiro único para submeter no Codex (feito no fim)
+```
+
+O desenvolvimento é feito em vários módulos. Para a submissão, o Codex só aceita um ficheiro
+(`module Main`, que faz `import Parsing`), por isso no fim os módulos `Syntax`, `Parser`,
+`Evaluator` e `app/Main.hs` são juntos em `submit/Main.hs`. O `Parsing.hs` não é submetido.
 
 ## Sintaxe das proposições
 
@@ -52,22 +68,26 @@ term     ::= factor termCont
 termCont ::= '&' factor termCont | ε
 factor   ::= '!' factor | name | constant | '(' prop ')'
 constant ::= 'T' | 'F'
+name     ::= 'a' | 'b' | ... | 'z'
 ```
 
 
 ## Compilar e executar
 
-É necessário ter o [GHC](https://www.haskell.org/ghcup/) instalado.
+É necessário ter o [GHC e o cabal](https://www.haskell.org/ghcup/) instalados.
 
 ```bash
-# compilar
-ghc -o calculadora Calculator.hs
+# compilar tudo
+cabal build
 
-# executar, lendo as proposições de um ficheiro
-./calculadora < input.txt
+# executar
+cabal run -v0 calculadora < test/io/input1.txt
 
-# ou sem compilar
-runghc Calculator.hs < input.txt
+# testes automáticos (test/Spec.hs)
+cabal test
+
+# testes de entrada/saída (compara com test/io/output*.txt)
+./run-tests.sh
 ```
 
 ## Exemplo
